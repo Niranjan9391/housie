@@ -14,7 +14,7 @@
   --history: #0f766e;
   --called: #f59e0b;
   --latest: #16a34a;
-  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
 }
 
 html,
@@ -26,46 +26,59 @@ body {
   color: var(--text);
 }
 
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
 a {
   text-decoration: none;
 }
 
+button,
+a.btn {
+  min-width: 0;
+}
+
 .app-shell {
   height: 100vh;
-  padding: 10px;
+  padding: 6px;
   display: grid;
-  grid-template-rows: 28vh 72vh;
-  gap: 10px;
+  grid-template-rows: 24svh 1fr;
+  gap: 6px;
 }
 
 .top-section,
 .board-section,
-.history-page-card {
+.history-page-card,
+.history-page-header {
   background: var(--card);
-  border-radius: 18px;
+  border-radius: 12px;
   box-shadow: var(--shadow);
 }
 
 .top-section {
-  padding: 12px;
+  padding: 8px;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  gap: 10px;
+  gap: 6px;
   min-height: 0;
 }
 
 .app-header {
   text-align: center;
+  min-width: 0;
 }
 
 .app-header h1 {
-  font-size: 1.35rem;
-  margin-bottom: 2px;
+  font-size: 1rem;
+  line-height: 1.1;
+  margin-bottom: 1px;
 }
 
 .app-header p {
-  font-size: 0.8rem;
+  font-size: 0.68rem;
   color: var(--muted);
+  line-height: 1.15;
 }
 
 .current-card {
@@ -74,42 +87,49 @@ a {
   align-items: center;
   justify-content: center;
   min-height: 0;
+  text-align: center;
 }
 
 .current-label {
-  font-size: 0.8rem;
+  font-size: 0.68rem;
   color: var(--muted);
-  margin-bottom: 4px;
+  margin-bottom: 2px;
+  line-height: 1.1;
 }
 
 .current-number {
-  font-size: 2.9rem;
+  font-size: 2rem;
   font-weight: 700;
   line-height: 1;
-  margin-bottom: 6px;
+  margin-bottom: 3px;
 }
 
 .status-message {
-  font-size: 0.82rem;
+  font-size: 0.7rem;
   color: var(--muted);
+  line-height: 1.15;
   text-align: center;
+  word-break: break-word;
 }
 
 .controls {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
 }
 
 .btn {
   border: none;
-  border-radius: 12px;
-  padding: 11px 8px;
+  border-radius: 8px;
+  padding: 8px 4px;
   text-align: center;
-  font-size: 0.92rem;
+  font-size: 0.72rem;
   font-weight: 700;
   cursor: pointer;
   color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .primary-btn {
@@ -131,10 +151,10 @@ button:disabled {
 }
 
 .board-section {
-  padding: 10px;
+  padding: 6px;
   display: grid;
   grid-template-rows: auto 1fr;
-  gap: 8px;
+  gap: 6px;
   min-height: 0;
 }
 
@@ -144,38 +164,42 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+  min-width: 0;
 }
 
 .board-topbar h2,
 .history-page-topbar h2,
 .history-page-header h1 {
-  font-size: 1rem;
+  font-size: 0.88rem;
+  line-height: 1.1;
 }
 
 .count-info,
 #historyCount,
 .history-page-header p {
-  font-size: 0.8rem;
+  font-size: 0.68rem;
   color: var(--muted);
+  line-height: 1.1;
+  text-align: right;
 }
 
 .number-board {
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  gap: 5px;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
 }
 
 .number-cell {
-  min-height: 34px;
-  border-radius: 8px;
+  min-height: 28px;
+  border-radius: 6px;
   background: #e5e7eb;
   color: #111827;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.88rem;
+  font-size: 0.72rem;
   font-weight: 700;
 }
 
@@ -187,30 +211,27 @@ button:disabled {
 .number-cell.latest {
   background: var(--latest);
   color: #fff;
-  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
-  transform: scale(1.03);
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.16);
+  transform: scale(1.02);
 }
 
 .history-page-shell {
   height: 100vh;
-  padding: 10px;
+  padding: 6px;
   display: grid;
   grid-template-rows: auto 1fr;
-  gap: 10px;
+  gap: 6px;
 }
 
 .history-page-header {
-  background: var(--card);
-  border-radius: 18px;
-  box-shadow: var(--shadow);
-  padding: 12px;
+  padding: 8px;
 }
 
 .history-page-card {
-  padding: 3px;
+  padding: 8px;
   display: grid;
   grid-template-rows: auto 1fr;
-  gap: 5px;
+  gap: 6px;
   min-height: 0;
 }
 
@@ -218,15 +239,15 @@ button:disabled {
   overflow-y: auto;
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
   align-content: start;
 }
 
 .history-item,
 .empty-history {
-  min-height: 34px;
-  border-radius: 6px;
+  min-height: 24px;
+  border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -234,39 +255,78 @@ button:disabled {
 }
 
 .history-item {
-  background: #eef2ff;
-  color: #1e3a8a;
-  font-size: 0.82rem;
-  border: 1px solid #c7d2fe;
+  background: #ffffff;
+  color: #111827;
+  font-size: 0.62rem;
+  border: 1px solid #d1d5db;
 }
 
 .empty-history {
   grid-column: 1 / -1;
   background: #f3f4f6;
   color: var(--muted);
+  font-size: 0.72rem;
   font-weight: 600;
+  min-height: 40px;
 }
 
-@media (max-width: 420px) {
+@media (max-width: 380px) {
   .app-shell {
-    grid-template-rows: 30vh 70vh;
+    grid-template-rows: 22svh 1fr;
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .top-section,
+  .board-section,
+  .history-page-card,
+  .history-page-header {
+    border-radius: 10px;
+  }
+
+  .top-section,
+  .history-page-header,
+  .history-page-card {
+    padding: 6px;
+  }
+
+  .app-header h1 {
+    font-size: 0.92rem;
+  }
+
+  .app-header p,
+  .current-label,
+  .status-message,
+  .count-info,
+  #historyCount,
+  .history-page-header p {
+    font-size: 0.62rem;
   }
 
   .current-number {
-    font-size: 2.5rem;
+    font-size: 1.7rem;
   }
 
   .btn {
-    padding: 10px 6px;
-    font-size: 0.82rem;
+    font-size: 0.66rem;
+    padding: 7px 2px;
+    border-radius: 7px;
+  }
+
+  .number-board,
+  .history-grid {
+    gap: 3px;
   }
 
   .number-cell {
-    min-height: 30px;
-    font-size: 0.78rem;
+    min-height: 24px;
+    font-size: 0.64rem;
+    border-radius: 5px;
   }
 
-  .history-grid {
-    grid-template-columns: repeat(4, 1fr);
+  .history-item {
+    min-height: 22px;
+    font-size: 0.56rem;
+    border-radius: 3px;
   }
 }
