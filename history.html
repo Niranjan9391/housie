@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Housie History</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="history-page-shell">
+    <header class="history-page-header">
+      <a href="index.html" class="btn back-btn">← Back</a>
+      <div>
+        <h1>History</h1>
+        <p>Generated numbers in latest-first order</p>
+      </div>
+    </header>
+
+    <section class="history-page-card">
+      <div class="history-page-topbar">
+        <h2>Generated Numbers</h2>
+        <span id="historyCount">0 numbers</span>
+      </div>
+      <div id="historyList" class="history-grid"></div>
+    </section>
+  </div>
+
+  <script src="history.js"></script>
+</body>
+</html>

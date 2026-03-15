@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Housie Caller</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <section class="top-section">
+      <header class="app-header">
+        <h1>Housie Caller</h1>
+      </header>
+
+      <div class="current-card">
+        <span class="current-label">Current Number</span>
+        <div id="currentNumber" class="current-number">--</div>
+        <p id="statusMessage" class="status-message">Tap Generate to start.</p>
+      </div>
+
+      <div class="controls">
+        <button id="generateBtn" class="btn primary-btn">Generate</button>
+        <button id="resetBtn" class="btn danger-btn">Reset</button>
+        <a href="history.html" class="btn history-btn">History</a>
+      </div>
+    </section>
+
+    <section class="board-section">
+      <div class="board-topbar">
+        <h2>Board</h2>
+        <span id="countInfo" class="count-info">0 / 90 called</span>
+      </div>
+      <div id="numberBoard" class="number-board"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #eef3fb;
+  --card: #ffffff;
+  --text: #172033;
+  --muted: #5b6475;
+  --primary: #2563eb;
+  --danger: #dc2626;
+  --history: #0f766e;
+  --called: #f59e0b;
+  --latest: #16a34a;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  text-decoration: none;
+}
+
+.app-shell {
+  height: 100vh;
+  padding: 10px;
+  display: grid;
+  grid-template-rows: 28vh 72vh;
+  gap: 10px;
+}
+
+.top-section,
+.board-section,
+.history-page-card {
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.top-section {
+  padding: 12px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+  min-height: 0;
+}
+
+.app-header {
+  text-align: center;
+}
+
+.app-header h1 {
+  font-size: 1.35rem;
+  margin-bottom: 2px;
+}
+
+.app-header p {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.current-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.current-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.current-number {
+  font-size: 2.9rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.status-message {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 11px 8px;
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: #fff;
+}
+
+.primary-btn {
+  background: var(--primary);
+}
+
+.danger-btn {
+  background: var(--danger);
+}
+
+.history-btn,
+.back-btn {
+  background: var(--history);
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.board-section {
+  padding: 10px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+  min-height: 0;
+}
+
+.board-topbar,
+.history-page-topbar,
+.history-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.board-topbar h2,
+.history-page-topbar h2,
+.history-page-header h1 {
+  font-size: 1rem;
+}
+
+.count-info,
+#historyCount,
+.history-page-header p {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.number-board {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+}
+
+.number-cell {
+  min-height: 34px;
+  border-radius: 8px;
+  background: #e5e7eb;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.number-cell.called {
+  background: var(--called);
+  color: #fff;
+}
+
+.number-cell.latest {
+  background: var(--latest);
+  color: #fff;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+  transform: scale(1.03);
+}
+
+.history-page-shell {
+  height: 100vh;
+  padding: 10px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 10px;
+}
+
+.history-page-header {
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 12px;
+}
+
+.history-page-card {
+  padding: 3px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 5px;
+  min-height: 0;
+}
+
+.history-grid {
+  overflow-y: auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+  align-content: start;
+}
+
+.history-item,
+.empty-history {
+  min-height: 34px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.history-item {
+  background: #eef2ff;
+  color: #1e3a8a;
+  font-size: 0.82rem;
+  border: 1px solid #c7d2fe;
+}
+
+.empty-history {
+  grid-column: 1 / -1;
+  background: #f3f4f6;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+@media (max-width: 420px) {
+  .app-shell {
+    grid-template-rows: 30vh 70vh;
+  }
+
+  .current-number {
+    font-size: 2.5rem;
+  }
+
+  .btn {
+    padding: 10px 6px;
+    font-size: 0.82rem;
+  }
+
+  .number-cell {
+    min-height: 30px;
+    font-size: 0.78rem;
+  }
+
+  .history-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
